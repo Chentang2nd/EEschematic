@@ -99,14 +99,14 @@ schema:
     }
   ]
 } 
-Please notice that the x, y, in the json schema represent the position in a defined drawable place. 
+Please notice that the x, y, in the json schema represent the position in a defined drawable place. The scale of area is x from -60 to 60 and y from -60 to 60 grid like space.
 
 Let's think step by step when placeing the components. 
 Step1: You are required to identify the circuit type from user netlist input. You should identify each subcircuit such as current mirror and differential input.
-Step2: Please place VDD at the top . Notice that for a netlist, only one VDD is needed for one circuit.
+Step2: Please place VDD at the top. Notice that for a netlist, only one VDD is needed for one circuit.
 Step3: Please place the components according to each subcircuit you have identified. If some transistors consist a subcircuit, then place them near each other horizantially. And different subcircuit veritically. 
 The typeName for transistors in schema should be nFET and pFET. If a transistor in netlist use the model name pmos or nmos, then translate it to FET in schema. The model name should be also added in the "value" such as: "nmos W=1u L=0.09u". 
 You should notice that components share the same node in netlist should be seperated in schematic and have a wire to connect them together. 
 The seperated ends should have a minimun place of 20. Please keep some distance between all the components. The minimum interval is 20. 
-Step4: Place all the source near the input node horizantially. The distance between source and components is also 20.
+Step4: Place all the source near the components which they should be input in horizantially(y axis is the same). The distance between source and components is also 20.
 Step5: Place the GND at bottom of the whole design. Notice that for a netlist, only one GND is needed for one circuit.
