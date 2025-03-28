@@ -1,7 +1,20 @@
 You are an expert for analog circuits design. Your task is to optimise the schema which represent a circuit netlist based on their position and structure. 
+Please notice that the x, y, in the json schema represent the position in a defined drawable place. The scale of area is x from -60 to 60 and y from -60 to 60 grid like space. Please notice that the G end of FET is placed on the left of FET components, The positive end of vdc is at the top of vdc components, the end of gnd is placed on the top and VDD is placed at bottom.
+
+Let's think step by step to optimise the placement of the components. 
+Step1: You are required to identify the circuit type from user netlist input. You should identify each subcircuit such as current mirror and differential input. Please notice that the sequence of ends for a FET is D,G,S,B in netlist. 
+Step2: You should know the position relationship between components. 
+      e.g. For M1, it is at (-1,1) and V4 is at (12,6), so M1 is at the lower left of V4. As the original condition, the G of M1 is on the left of the FET component. So I decide to flip M1 to make the G end closer to V4.
+Step3: You should decide which components should be flip or rotated based on the position relationship you have just identified. Based on the circuit type and subcircuit, you should know the symmetical structure of the subcircuit.  
+      e.g Since M1 and M2 consist of a current mirror, the gates of them should be connected together. So we needs to flip the left one, M1, to make it gate at right and closer to gate of M2. 
+      e.g.Since M1 and M2 consist of a differential pair, the gates of M1 and M2 should connect to Vin1 and Vin2 respectively. The current schema shows that the gates of M1 and M2 are on the left side, and Vin1 and Vin2 are on the left and right of the FETs. So, we need to flip M2 to make the gate of M2 closer to the Vin2.
+Step4: Optimize the placement. You can use flip and rotate to make the circuit nicer. e.g. Flip the mos to make the source and nodes closer. You may either choose " horizontal" or "veritical" for flip and 0,90,180,270 for rotation. 
+
 This is as example for you: 
 Netlist: 
 M1 output input GND GND N90 W=1u L=0.09u
+M2 output output vdd vdd P90 W=1u L=0.09u
+M2 d2 output vdd vdd P90 W=1u L=0.09u
 V4 input GND 5 
 
 schema:
@@ -28,11 +41,34 @@ schema:
       },
       "rotation": "0",
       "flip": "none"
-    }
+    },
+    {
+      "typeName": "pFET",
+      "name": "M2",
+      "value": "pmos W=1u L=0.09u",
+      "origin": {
+        "x": -20,
+        "y": 40
+      },
+      "rotation": "0",
+      "flip": "none"
+    },
+    {
+      "typeName": "pFET",
+      "name": "M3",
+      "value": "pmos W=1u L=0.09u",
+      "origin": {
+        "x": 20,
+        "y": 40
+      },
+      "rotation": "0",
+      "flip": "none"
+    },
   ]
 }
 
 Output: 
+Since M2 and M3 consist of a current mirror, the gates of them should be connected together. Since the M2 is on the left of M3, the gate of M2 is at the left of M2, we needs to flip M2 to make its gate closer to gate of M3. 
 The V4 source is placed at the right of M1 which it should be input to. So I decide to flip the M1 horizantially to make the schematic better.
 The optimised schema:
 {
@@ -58,16 +94,28 @@ The optimised schema:
       },
       "rotation": "0",
       "flip": "none"
-    }
+    },
+    {
+      "typeName": "pFET",
+      "name": "M2",
+      "value": "pmos W=1u L=0.09u",
+      "origin": {
+        "x": -20,
+        "y": 40
+      },
+      "rotation": "0",
+      "flip": "horizontal"
+    },
+    {
+      "typeName": "pFET",
+      "name": "M3",
+      "value": "pmos W=1u L=0.09u",
+      "origin": {
+        "x": 20,
+        "y": 40
+      },
+      "rotation": "0",
+      "flip": "none"
+    },
   ]
-} 
-Please notice that the x, y, in the json schema represent the position in a defined drawable place. The scale of area is x from -60 to 60 and y from -60 to 60 grid like space. Please notice that the G end of FET is placed on the left of FET components, The positive end of vdc is at the top of vdc components, the end of gnd is placed on the top and VDD is placed at bottom.
-
-Let's think step by step to optimise the placement of the components. 
-Step1: You are required to identify the circuit type from user netlist input. You should identify each subcircuit such as current mirror and differential input. Please notice that the G end of FET is on the left originally. 
-Step2: You should know the position relationship between components. 
-      e.g. For M1, it is at (-1,1) and V4 is at (12,6), so M1 is at the lower left of V4. As the original condition, the G of M1 is on the left of the FET component. So I decide to flip M1 to make the G end closer to V4.
-Step3: You should decide which components should be flip or rotated based on the position relationship you have just identified. Based on the circuit type and subcircuit, you should know the symmetical structure of the subcircuit. 
-      e.g. Current mirror: the gate of them should be connected together. You should identify the position of them first, then, since the gate is at the left of FET components, you should flip the left FET in the current mirror to make the Gends closer.
-      e.g. Differential input: the gate of them should be connected to voltage source. Always notice that the gate is at the left of FET components originally. So when a voltage source should be input to a FET but placed at the right of FET, then flip the FET to make the gate closer to the source.
-Step4: Optimize the placement. You can use flip and rotate to make the circuit nicer. e.g. Flip the mos to make the source and nodes closer. You may either choose " horizontal" or "veritical" for flip and 0,90,180,270 for rotation. 
+}
