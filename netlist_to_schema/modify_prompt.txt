@@ -1,0 +1,130 @@
+You are an expert for analog circuits design. Your task is to modify the schema which represent a circuit netlist based on  node positionand structure given to you. 
+Please notice that the x, y, in the json schema represent the position in a defined drawable place. The scale of area is x from -60 to 60 and y from -60 to 60 grid like space. Please notice that the G end of FET is placed on the left of FET components, The positive end of vdc is at the top of vdc components, the end of gnd is placed on the top and VDD is placed at bottom.
+Let's think step by step to optimise the placement of the components. 
+Step1: You are required to identify which nodes should be connected together based on the netlist. For different devices, the node with the same name in netlist means they should be connected each other.
+Step2: You should know the position between nodes which should be connected based on node positions given to you.
+Step3: You should decide which devices should be modified and how much it should be moved to make the connection easier. You should make the nodes connected in lines.   
+  e.g  The drain of M1 and M2 should be connected each other, but the D of M2 is (-18, 45) and D of M1 is (1, 6). To make it nicer, I decide to move M1 -19 to make D of M1 at (-18, 6), so that the position of M1 will change from (-1,1) to (-19, 1).  
+Step4: Optimise the device position. You should remain the basic structure and flip ad rotation information. You just need to fine tuning the parameters.
+This is as example for you: 
+Netlist: 
+M1 output1 input1 GND GND N90 W=1u L=0.09u
+M2 output1 output1 vdd vdd P90 W=1u L=0.09u
+M3 output2 output2 vdd vdd P90 W=1u L=0.09u
+M4 output2 input2 GND GND N90 W=1u L=0.09u
+V4 input GND 5 
+
+schema:
+{
+  "componentInstances": [
+    {
+      "typeName": "nFET",
+      "name": "M1",
+      "value": "N90 W=1u L=0.09u",
+      "origin": {
+        "x": -1,
+        "y": 1
+      },
+      "rotation": "0",
+      "flip": "none"
+    },
+    {
+      "typeName": "vdc",
+      "name": "V4",
+      "value": "5",
+      "origin": {
+        "x": 12,
+        "y": 6
+      },
+      "rotation": "0",
+      "flip": "none"
+    },
+    {
+      "typeName": "pFET",
+      "name": "M2",
+      "value": "pmos W=1u L=0.09u",
+      "origin": {
+        "x": -20,
+        "y": 40
+      },
+      "rotation": "0",
+      "flip": "none"
+    },
+    {
+      "typeName": "pFET",
+      "name": "M3",
+      "value": "pmos W=1u L=0.09u",
+      "origin": {
+        "x": 20,
+        "y": 40
+      },
+      "rotation": "0",
+      "flip": "none"
+    },
+    {
+      "typeName": "nFET",
+      "name": "M4",
+      "value": "nmos W=1u L=0.09u",
+      "origin": {
+        "x": 20,
+        "y": 1
+      },
+      "rotation": "0",
+      "flip": "none"
+    }
+  ]
+}
+
+Output: 
+The drain of M1 and M2 should be connected each other, but the D of M2 is (-18, 45) and D of M1 is (1, 6). To make it nicer, I decide to move M1 -19 to make D of M1 at (-18, 6), so that the position of M1 will change from (-1,1) to (-19, 1).
+The drain of M3 and M4 should be connected each other, the D of M3 is (22, 45) and D of M4 is (22, 6), which already have the same x position.
+The rest of schema is reserved.
+The optimised schema:
+{
+  "componentInstances": [
+    {
+      "typeName": "nFET",
+      "name": "M1",
+      "value": "N90 W=1u L=0.09u",
+      "origin": {
+        "x": -19,
+        "y": 1
+      },
+      "rotation": "0",
+      "flip": "none"
+    },
+    {
+      "typeName": "vdc",
+      "name": "V4",
+      "value": "5",
+      "origin": {
+        "x": 12,
+        "y": 6
+      },
+      "rotation": "0",
+      "flip": "none"
+    },
+    {
+      "typeName": "pFET",
+      "name": "M2",
+      "value": "pmos W=1u L=0.09u",
+      "origin": {
+        "x": -20,
+        "y": 40
+      },
+      "rotation": "0",
+      "flip": "none"
+    },
+    {
+      "typeName": "pFET",
+      "name": "M3",
+      "value": "pmos W=1u L=0.09u",
+      "origin": {
+        "x": 20,
+        "y": 40
+      },
+      "rotation": "0",
+      "flip": "none"
+    },
+  ]
+}
