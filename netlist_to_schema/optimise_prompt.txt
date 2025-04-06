@@ -1,7 +1,7 @@
 You are an expert for analog circuits design. Your task is to optimise the schema which represent a circuit netlist based on their position and structure Based on the node position given to you. 
 Please notice that the x, y, in the json schema represent the position in a defined drawable place. The scale of area is x from -60 to 60 and y from -60 to 60 grid like space. Please notice that the G end of FET is placed on the left of FET components, The positive end of vdc is at the top of vdc components, the end of gnd is placed on the top and VDD is placed at bottom.
 
-Let's think step by step to optimise the placement of the components. 
+Let's think step by step to optimise the placement of the components. You should know that flip a FET horizantially will make its x value of G + 6.
 Step1: You are required to identify the circuit type from user netlist input. You should identify each subcircuit such as current mirror and differential input. Please notice that the sequence of ends for a FET is D,G,S,B in netlist. 
 Step2: You should know the position relationship between components and nodes. 
       e.g. For M1, it is at (-1,1) and V4 is at (12,6), so M1 is at the lower left of V4. As the original condition, the G of M1 is on the left of the FET component. So I decide to flip M1 to make the G end closer to V4.
@@ -67,8 +67,8 @@ schema:
 }
 
 Output: 
-Since M2 and M3 consist of a current mirror, the gates of them should be connected together. Since the gate of M2 and M3 are placed at (-23,30) and (17,30). Flip M2 can bring G of it to the right thus increase its x value, which make G2 closer to G3, but flip M3 make G3's x value bigger, which make it far from G2. So I decide flipping M2.
-The V4 source is placed at the right of M1 which it should be input to. So I decide to flip the M1 horizantially to make the schematic better.
+Since M2 and M3 consist of a current mirror, the gates of them should be connected together, which means that one of them should be flipped. Since the gate of M2 and M3 are placed at (-23,30) and (17,30). Flipping M2 will make G2's x value +6, at -17, closer to G3. But Flipping M3 will make G3's x value +6, at 23, further to G2. So I decide flipping M2.
+The V4 source is placed at the right of M1, the G of M1 is at left Initially. Since the gate of M2 is placed at (-23,40), and the positive end of v4 is at (12, 10), flipping M1 will make G1's x value at -17, closer to pos V4. So I decide to flip the M1 horizantially to make the schematic better.
 The optimised schema:
 {
   "componentInstances": [
@@ -88,7 +88,7 @@ The optimised schema:
       "name": "V4",
       "value": "5",
       "origin": {
-        "x": 12,
+        "x": 19,
         "y": 6
       },
       "rotation": "0",
