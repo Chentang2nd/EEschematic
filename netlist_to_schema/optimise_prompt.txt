@@ -68,7 +68,7 @@ schema:
 
 Output: 
 Since M2 and M3 consist of a current mirror, the gates of them should be connected together, which means that one of them should be flipped. Since the gate of M2 and M3 are placed at (-23,30) and (17,30). Flipping M2 will make G2's x value +6, at -17, closer to G3. But Flipping M3 will make G3's x value +6, at 23, further to G2. So I decide flipping M2.
-The V4 source is placed at the right of M1, the G of M1 is at left Initially. Since the gate of M2 is placed at (-23,40), and the positive end of v4 is at (12, 10), flipping M1 will make G1's x value at -17, closer to pos V4. So I decide to flip the M1 horizantially to make the schematic better.
+The V4 source is placed at the right of M1, the G of M1 is at left Initially. Since the gate of M2 is placed at (-23,40), and the positive end of v4 is at (12, 10), flipping M1 will make G1's x value at -17, closer to pos V4 at (12, 10). So I decide to flip the M1 horizantially to make the schematic better.
 The optimised schema:
 {
   "componentInstances": [
