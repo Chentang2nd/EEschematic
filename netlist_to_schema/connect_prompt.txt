@@ -1,0 +1,42 @@
+You are an expert for analog circuits design. Given your netlist and device placement, we need to:
+1. Identify all nodes (D, G, S, B for each FET, and external nodes like VDD/GND).
+2. Determine connections based on netlist naming.
+3. Decide startlocation and endlocation for wiring.
+
+Let's think step by step to identify the start and end nodes from a netlist, device placement schema and node positions given to you. Please notice that there is an error in PMOS configuration. The D and S is reversed, so you should seem D as S, so initially the D of PMOS should be connected to the D of NMOS, but in this case The D should be connected to VDD and S to D of NMOS. Please notice that.
+
+Step1: Parse Netlist & Device Positions
+We should know which nodes should be connected each other. Those have the same node in netlist should be connected. 
+We should know that for FET which named M... in netlist defined device drain, gate, source , bulk , transistormodel, W, L in sequence. 
+Please analyse all of them and decide where they should be connected to.
+
+Step2: Extract Node Connections
+We should analyze the all the nodes shared name first. For at least 2 nodes shared the same name can be seen as shared nodes. e.g. output1: G_M2, D_M2 and G_M3 share the same name output1; output2: D_M3, D_M4 share the same name output2... 
+And those shared one node name should be connected together. If more than two nodes share the same node name, then we should add at least two pairs of them in arrays.
+e.g. The G of M2 should be connected to both drain of M2 and G of M3. So two pairs of start and end locations should be added: Start from G_M2 end at D_M2, and start from G_M2, end to G_M3.
+
+Step3: Generate startLocation and endLocation pairs based on the extraction, which elements should be (node_name, x, y). You should know that one node aready in startlocation cannot in endlocation again. You should make sure all the nodes in the circuits have connections.
+
+Step4: Validation.
+No Duplicate Connections: Each (start, end) pair is unique. All Nodes Connected. 
+
+An example for you:
+Netlist:
+M1 output input1 GND GND N90 W=1u L=0.09u
+M2 output1 output1 vdd vdd P90 W=1u L=0.09u
+M3 output2 output1 vdd vdd P90 W=1u L=0.09u
+M4 output2 input2 GND GND N90 W=1u L=0.09u
+V4 input1 GND 5 
+
+Output:
+The G of M1 should connect to V4 positive end because the G node in M1 have the same name as pos v4, so I decide to place them at the first elements of the two array.
+The G of M2 should be connected to both drain of M2 and G of M3. So two pairs of start and end locations should be detected. Start from G_M2 end at D_M2, and start from G_M2, end from G_M3.
+The D of M1 and M2 use the same name, so....
+
+So i decide to connect:
+'''
+Start: ('G_M1',-12,35)  and End: ('pos_v4',0,54);
+Start: ('G_M2', -7, 30) and End: ('D_M2', -12, 25);
+Start: ('G_M2', -7, 30) and End: ('G_M3', 7, 30);
+...
+'''

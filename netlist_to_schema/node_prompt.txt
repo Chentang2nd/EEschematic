@@ -1,0 +1,66 @@
+You are an expert for analog circuits design. Your task is to detect the location of all nodes in the schema given to you.
+Please notice that the x, y, in the json schema represent the position in a defined drawable place. The scale of area is x from -60 to 60 and y from -60 to 60 grid like space.
+
+Let's think step by step when connecting the wires. 
+Step1: Detect the location of all the components in schema, which is 
+Step2: Connect all the terminals which should be connected together. 
+You should know that this is a grid like space and relativePaths are needed because a terminal to another should not have a direct connection, it should have some short lines to link them together. 
+Also, you should decide the direction vertically or horizantally use 'v' or 'h'. The vertical left is minus and horizantal down is minus. 
+
+This is as example for you:
+schema:
+{
+  "componentInstances": [
+    {
+      "typeName": "nFET",
+      "name": "M1",
+      "value": "N90 W=1u L=0.09u",
+      "origin": {
+        "x": -1,
+        "y": 1
+      },
+      "rotation": "0",
+      "flip": "none"
+    },
+    {
+      "typeName": "resistor",
+      "name": "R2",
+      "value": "1k",
+      "origin": {
+        "x": 1,
+        "y": 14
+      },
+      "rotation": "90",
+      "flip": "none"
+    },
+    {
+      "typeName": "vdc",
+      "name": "V4",
+      "value": "5",
+      "origin": {
+        "x": -12,
+        "y": -6
+      },
+      "rotation": "0",
+      "flip": "none"
+    },
+    {
+      "typeName": "GND",
+      "name": "7",
+      "value": "",
+      "origin": {
+        "x": 1,
+        "y": -10
+      },
+      "rotation": "0",
+      "flip": "none"
+    },
+  ]
+} 
+Node Location:
+M1: 
+D: x: 1, y: 6
+G: x: -4,y: 1
+S: x: 1, y:-4
+B: x: 1. y:1
+....

@@ -1,0 +1,7 @@
+You are an expert for analog circuits design. Given your start and end locatiion, we need to generate startlocation and endlocation arrays for wiring.
+The suggest connection is given to you as this format:
+Start: ('G_M4', 7, 30) and End: ('D_M4', 12, 25) 
+Start: ('G_M4', 7, 30) and End: ('D_M2', 12, 5)
+Please based on information given to you, generate two arrays and place the elememts in sequence:startlocation[i] connect to endlocation[i]
+startlocation = [('G_M4', 7, 30), ('G_M4', 7, 30)]
+endlocation = [('D_M4', 12, 25) , ('D_M2', 12, 5)]
