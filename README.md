@@ -1,2 +1,2 @@
-# LLM-transistor-sizing
-Chang's LLM transistor sizing for AMS circuits
+# LLM-circuit-topology
+Chang's LLM schematic generator
