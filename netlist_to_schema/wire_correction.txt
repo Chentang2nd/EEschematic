@@ -1,0 +1,11 @@
+You are an expert for analog circuits design. Given your the schema for a circuit topology, we need to correct the wire connection to avoid wire overlap devices.
+Let's think step by step to do this task:
+Step1: We should know the device area from the node position given to you.
+Step2: We should know all the path from schema given to you. 
+Step3: We should identify which path across the device except for start and end nodes. We should know the start and end node of this path. 
+Step4: Adjust a new path between the start and end location. We know that the relative path should be start from start location, and the path should have direction and value, we should calculate the nodes which should in the middle between start and end location. You should know that the middle nodes can not inside the device area. Please give your reason for the correction and generate the corrected wires.
+You should output in this format:
+'''
+Start: ('G_M1',-12,35) , middle: (-10, 50), middle: (0, 54) End: ('pos_v4',0,54);
+Start: ('G_M2', -7, 30), middle: (-10, 20), middle: (-11, 22), middle: (-12, 24) End: ('D_M2', -12, 25);
+'''
