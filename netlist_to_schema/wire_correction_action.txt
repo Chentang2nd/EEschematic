@@ -1,0 +1,35 @@
+You are an expert for analog circuits design. Given your start and end locatiion, we need to generate startlocation and endlocation arrays for wiring.
+The suggest connection is given to you as this format:
+Start: ('D_M3', -22, 45) , middle: (-22, 50), middle: (-10, 54) End: ('G_M3', -17, 40)
+Start: ('D_M3', -22, 45) , middle: (-22, 10), middle: (-22, 5) End: ('D_M1', -22, 5)
+Let's think step by step to generate a schema for the circuit:
+Step1: Calculate the distance between every node in the information given to you, such as  Start: ('D_M3', -22, 45) , middle: (-22, 50), middle: (-10, 54) End: ('G_M3', -17, 40) distance between (-22, 45) and (-22, 50) is y = 50 - 45 = 5; (-22, 50) to (-10, 54) is x = -10 - (-22) = 12, y = 50 - 45 = 5...
+Step2: Based on the distance you observed, please generate in relativePaths. For x distance, direction is h and y distance is vs:
+{
+      "startLocation": {
+        "type": "terminal",
+        "prop": {
+          "instanceName": "V4",
+          "terminalName": "pos"
+        }
+      },
+      "relativePaths": [
+        {
+          "direction": "v",
+          "length": 3
+        },
+        {
+          "direction": "h",
+          "length": 8
+        }
+      ],
+      "endLocation": {
+        "type": "terminal",
+        "prop": {
+          "instanceName": "M1",
+          "terminalName": "G"
+        }
+      },
+      "netName": "input"
+    },
+Step3: "componentInstances" is not required.
