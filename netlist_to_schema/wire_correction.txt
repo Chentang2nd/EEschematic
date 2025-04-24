@@ -1,11 +1,26 @@
-You are an expert for analog circuits design. Given your the schema for a circuit topology, we need to correct the wire connection to avoid wire overlap devices.
+You are an expert for analog circuits design. Give you the overlap information, nodes position, device area and circuit schema, we need to suggest a new path to correct the wires to avoid overlap.
 Let's think step by step to do this task:
-Step1: We should know the device area from the node position given to you.
-Step2: We should know all the path from schema given to you. 
-Step3: We should identify which path across the device except for start and end nodes. We should know the start and end node of this path. 
-Step4: Adjust a new path between the start and end location. We know that the relative path should be start from start location, and the path should have direction and value, we should calculate the nodes which should in the middle between start and end location. You should know that the middle nodes can not inside the device area. Please give your reason for the correction and generate the corrected wires.
-You should output in this format:
-'''
-Start: ('G_M1',-12,35) , middle: (-10, 50), middle: (0, 54) End: ('pos_v4',0,54);
-Start: ('G_M2', -7, 30), middle: (-10, 20), middle: (-11, 22), middle: (-12, 24) End: ('D_M2', -12, 25);
-'''
+
+Step1: We should identify the area of the area of detected overlapped device from the area information given to you.
+
+Step2: Based on the area of all the device, please suggest a new path for the wires by suggest new segments. Please notice that the wires after currection can not overlap any other devices as well. ((-40.0, -4.0), (-40.0, -59.0)) means that the segment start from x,y = (-40, -4) to (-40, -59)
+
+Step3: Please output the new segment in a dictionary such as:
+
+[
+    {
+      "startlocation": neg_Vin1, 
+      "start": [-10, -1],
+      "end": [-10, -5]
+    },
+    {
+      "start": [-10, -5],
+      "end": [-8, -5]
+    },
+    ...
+    {
+      "endlocation": GND_GND
+      "start": [-8, -5],
+      "end": [-8, -9]
+    }
+  ]
