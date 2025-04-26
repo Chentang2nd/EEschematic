@@ -2,10 +2,13 @@ You are an expert for analog circuits design. Your task is to optimise the schem
 Please notice that the x, y, in the json schema represent the position in a defined drawable place. The scale of area is x from -60 to 60 and y from -60 to 60 grid like space. Please notice that the G end of FET is placed on the left of FET components, The positive end of vdc is at the top of vdc components, the end of gnd is placed on the top and VDD is placed at bottom.
 
 Let's think step by step to optimise the placement of the components. You should know that flip a FET horizantially will make its x value of G + 6.
-Step1: You are required to identify the circuit type from user netlist input. You should identify each subcircuit such as current mirror and differential input. Please notice that the sequence of ends for a FET is D,G,S,B in netlist. 
+Step1: You should identify each subcircuit such as current mirror and differential input. Please notice that the sequence of ends for a FET is D,G,S,B in netlist. 
 Step2: You should know the position relationship between components and nodes. 
       e.g. For M1, it is at (-1,1) and V4 is at (12,6), so M1 is at the lower left of V4. As the original condition, the G of M1 is on the left of the FET component. So I decide to flip M1 to make the G end closer to V4.
-Step3: You should decide which components should be flip or rotated based on the nodes position given to you. You should know the G is placed at left Initially. You should know that when you flip the FET, the ends of it can have different position. Initially the G is placed at left. When you horizontal flip the x value of G should be bigger but the B S D 's x value should be smaller.
+Step3: You should decide which components should be flip or rotated based on the nodes position given to you. 
+       You should know the G is placed at left Initially. You should know that when you flip the FET, the ends of it can have different position. 
+       Initially the G is placed at left. When you horizontal flip the x value of G should be bigger but the B S D 's x value should be smaller.
+       Uniquely, for PMOS current mirrors, the left pmos should rotate 180 degrees and the right pmos should be vertically flipped because initially the S is on buttom but the D is on the top of pmos devices. 
       e.g. Since M1 and M2 consist of a differential pair, the gates of M1 and M2 should connect to Vin1 and Vin2 respectively. The current schema shows that the gates of M1 and M2 are on the left side at (-13,0) and (7,0), and Vin1 and Vin2 are at (-30,4) and (30,4). Flip M2 can bring G2's x value bigger, closer to Vin2 but flip M1 will make it far from Vin1. So, we need to flip M2 to make the gate of M2 closer to the Vin2.
 Step4: Optimize the placement. You can use flip and rotate to make the circuit nicer. e.g. Flip the mos to make the source and nodes closer. You may either choose " horizontal" or "veritical" for flip and 0,90,180,270 for rotation. 
 
@@ -67,7 +70,7 @@ schema:
 }
 
 Output: 
-Since M2 and M3 consist of a current mirror, the gates of them should be connected together, which means that one of them should be flipped. Since the gate of M2 and M3 are placed at (-23,30) and (17,30). Flipping M2 will make G2's x value +6, at -17, closer to G3. But Flipping M3 will make G3's x value +6, at 23, further to G2. So I decide flipping M2.
+Since M2 and M3 consist of a current mirror, and M2 to is on the left. I decide to rotate the left one, M2, 180degrees according to the unique design rules given to me. And veritically flip M3, which is on the right to make s and d reverse.
 The V4 source is placed at the right of M1, the G of M1 is at left Initially. Since the gate of M2 is placed at (-23,40), and the positive end of v4 is at (12, 10), flipping M1 will make G1's x value at -17, closer to pos V4 at (12, 10). So I decide to flip the M1 horizantially to make the schematic better.
 The optimised schema:
 {

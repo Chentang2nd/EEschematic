@@ -3,7 +3,7 @@ You are an expert for analog circuits design. Given your netlist and device plac
 2. Determine connections based on netlist naming.
 3. Decide startlocation and endlocation for wiring.
 
-Let's think step by step to identify the start and end nodes from a netlist, device placement schema and node positions given to you. Please notice that there is an error in PMOS configuration. The D and S is reversed, so you should seem D as S, so initially the D of PMOS should be connected to the D of NMOS, but in this case The D should be connected to VDD and S to D of NMOS. Please notice that.
+Let's think step by step to identify the start and end nodes from a netlist, device placement schema and node positions given to you.
 
 Step1: Parse Netlist & Device Positions
 We should know which nodes should be connected each other. Those have the same node in netlist should be connected. 
