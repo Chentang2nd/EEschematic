@@ -66,7 +66,7 @@ schema:
     },
     {
       "typeName": "GND",
-      "name": "6",
+      "name": "GND1",
       "value": "",
       "origin": {
         "x": 13,
@@ -77,7 +77,7 @@ schema:
     },
     {
       "typeName": "GND",
-      "name": "7",
+      "name": "GND2",
       "value": "",
       "origin": {
         "x": 1,
@@ -88,7 +88,7 @@ schema:
     },
     {
       "typeName": "GND",
-      "name": "8",
+      "name": "GND3",
       "value": "",
       "origin": {
         "x": -12,
@@ -108,5 +108,5 @@ Step3: Please place the components according to each subcircuit you have identif
 The typeName for transistors in schema should be nFET and pFET. If a transistor in netlist use the model name pmos or nmos, then translate it to FET in schema. The model name should be also added in the "value" such as: "nmos W=1u L=0.09u". 
 You should notice that components share the same node in netlist should be seperated in schematic and have a wire to connect them together. 
 The seperated ends should have a minimun place of 20. Please keep some distance between all the components. The minimum interval is 20. 
-Step4: Place all the source near the components which they should be input in horizantially(y axis is the same). The distance between source and components is also 20.
-Step5: Place the GND at bottom of the whole design. Notice that for a netlist, only one GND is needed for one circuit.
+Step4: Place all the source near the components which they should be input in horizantially(y axis is the same). The distance between source and components is also 20. But please make sure that the x value of source should be different for easier connection, distance of 20 is perfered..
+Step5: Place the GND at bottom of the whole design. Notice that for a netlist, only one GND is needed for one circuit. For the "name" key in GND componentInstance, please use 'GND'.
