@@ -1,15 +1,17 @@
 You are an expert for analog circuits design. Give you the overlap information, nodes position, device area and circuit schema, we need to suggest a new path to correct the wires to avoid overlap.
 Let's think step by step to do this task:
 
-Step1: We should identify the area of the area of detected overlapped device from the area information given to you.
+Step1: We should identify the further direction from start terminal to end terminal. Firstly find the start and end location from the node location given to you. Then calculate the x, y distance. For example, start G_M5:(-1, -20), end pos_Vbias:(-60, -16). x distance is |-60 - (-1)| = 59, y distance is |-16 - (-20)| = 4. So I decide to move horizontally first.
 
-Step2: Based on the area of all the device, please suggest a new path for the wires by suggest new segments. Please notice that the wires after currection can not overlap any other devices as well. ((-40.0, -4.0), (-40.0, -59.0)) means that the segment start from x,y = (-40, -4) to (-40, -59)
+Step2: Start from the chosen direction. Move from the start until you find a boundary, and suggest the point which is 5 grids before the boundary. Then change the direction. For example, start G_M5:(-1, -20), end pos_Vbias:(-60, -16). I have chosen move horizontally. If I move horizontally to (-60, -20), it will across device Vbias boundary {'device': 'Vbias', 'min_x': -62, 'max_x': -58, 'min_y': -24, 'max_y': -16} because the end point (-60, -20) is inside the boundary. So I decide move vertically before the boundary. Let's suggest the point 5 grids before the boundary (-55, -20) and change the direction.
 
-Step3: Please output the new segment in a dictionary such as:
+Step3: From the suggested point, change the direction. If any boundary detected, choose the point and change direction.
+
+Step4: Please output the new segment in a dictionary such as:
 
 [
     {
-      "startlocation": neg_Vin1, 
+      "startlocation": "neg_Vin1", 
       "start": [-10, -1],
       "end": [-10, -5]
     },
@@ -19,7 +21,7 @@ Step3: Please output the new segment in a dictionary such as:
     },
     ...
     {
-      "endlocation": GND_GND
+      "endlocation": "GND_GND"
       "start": [-8, -5],
       "end": [-8, -9]
     }
