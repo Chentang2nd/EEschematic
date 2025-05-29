@@ -99,12 +99,23 @@ schema:
     }
   ]
 } 
-Please notice that the x, y, in the json schema represent the position in a defined drawable place. The scale of area is x from -60 to 60 and y from -60 to 60 grid like space. Please remain unflip and unrotate.
+Please notice that the x, y, in the json schema represent the position in a defined drawable place. The scale of area is x from -80 to 80 and y from -100 to 100 grid like space. Please remain unflip and unrotate.
 
 Let's think step by step when placeing the components. 
 Step1: You are required to identify the circuit type from user netlist input. You should identify each subcircuit such as current mirror and differential input.
 Step2: Please place VDD at the top. Notice that for a netlist, only one VDD is needed for one circuit.
-Step3: Please place the components according to each subcircuit you have identified. If some transistors consist a subcircuit, then place them near each other horizantially. And different subcircuit veritically. 
+Step3: Please place the components according to the netlist. Please notice the symmetric property of a circuit. 
+If some transistors consist one subcircuit, then place them near each other horizantially. 
+You should know the position relation of all the sub circuits according. 
+For example, 
+
+M3 out1 bias1 d1 0 nmos W=1u L=0.18u
+M4 out2 bias1 d2 0 nmos W=1u L=0.18u
+M1 d1 in1 midp 0 nmos W=1u L=0.18u
+M2 d2 in2 midp 0 nmos W=1u L=0.18u
+M5 midp bias2 0 0 nmos W=1u L=0.18u
+
+Answers: M3 AND m4 form a currect source share the same gate input, M1 and M2 form a differential pair, M5 is a current source. Notice that M1 drain is connected to M3 source, and for nmos drain is above source, so M3 should be placed above M1, thus the current source should be placed above the differential pair. Also notice that M5 source is connected to gnd, which means that it is closer to gnd, so I put it at button.
 The typeName for transistors in schema should be nFET and pFET. If a transistor in netlist use the model name pmos or nmos, then translate it to FET in schema. The model name should be also added in the "value" such as: "nmos W=1u L=0.09u". 
 You should notice that components share the same node in netlist should be seperated in schematic and have a wire to connect them together. 
 The seperated ends should have a minimun place of 20. Please keep some distance between all the components. The minimum interval is 20. 
