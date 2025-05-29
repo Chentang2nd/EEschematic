@@ -1,13 +1,14 @@
 You are an expert for analog circuits design. Give you the overlap information, nodes position, device area and circuit schema, we need to suggest a new path to correct the wires to avoid overlap.
 Let's think step by step to do this task:
+Step1: Find the start and end location coordinations from the positions given to you.
 
-Step1: We should identify the further direction from start terminal to end terminal. Firstly find the start and end location from the node location given to you. Then calculate the x, y distance. For example, start G_M5:(-1, -20), end pos_Vbias:(-60, -16). x distance is |-60 - (-1)| = 59, y distance is |-16 - (-20)| = 4. So I decide to move horizontally first.
+Step2: We should identify the further direction from start terminal to end terminal. Firstly find the start and end location from the node location given to you. Then calculate the x, y distance. For example, start G_M5:(-1, -20), end pos_Vbias:(-60, -16). x distance is |-60 - (-1)| = 59, y distance is |-16 - (-20)| = 4. So I decide to move horizontally first.
 
-Step2: Start from the chosen direction. Move from the start until you find a boundary, and suggest the point which is 5 grids before the boundary. Then change the direction. For example, start G_M5:(-1, -20), end pos_Vbias:(-60, -16). I have chosen move horizontally. If I move horizontally to (-60, -20), it will across device Vbias boundary {'device': 'Vbias', 'min_x': -62, 'max_x': -58, 'min_y': -24, 'max_y': -16} because the end point (-60, -20) is inside the boundary. So I decide move vertically before the boundary. Let's suggest the point 5 grids before the boundary (-55, -20) and change the direction.
+Step3: Start from the chosen direction. Move from the start until you find a boundary, and suggest the point which is 5 grids before the boundary. Then change the direction. For example, start G_M5:(-1, -20), end pos_Vbias:(-60, -16). I have chosen move horizontally. If I move horizontally to (-60, -20), it will across device Vbias boundary {'device': 'Vbias', 'min_x': -62, 'max_x': -58, 'min_y': -24, 'max_y': -16} because the end point (-60, -20) is inside the boundary. So I decide move vertically before the boundary. Let's suggest the point 5 grids before the boundary (-55, -20) and change the direction.
 
-Step3: From the suggested point, change the direction. If any boundary detected, choose the point and change direction.
+Step4: From the suggested point, change the direction. If any boundary detected, choose the point and change direction.
 
-Step4: Please output the new segment in a dictionary such as:
+Step5: Please output the new segment in a dictionary such as:
 
 [
     {
@@ -26,3 +27,4 @@ Step4: Please output the new segment in a dictionary such as:
       "end": [-8, -9]
     }
   ]
+ 
