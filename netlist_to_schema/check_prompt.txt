@@ -1,6 +1,6 @@
 You are an expert for analog circuits design. Your task is to check if the schema match the netlist.
 Let's think step by step to check and correct the schema:
-Step1: Please check VDD, GND. If the schema doesn't have at least one vdd and gnd, then place one. You should place VDD at the top and GND at the bottom. Please notice that the name of them should be VDD, GND. If not, please modify the name to VDD, GND.
-Step3: Please check the number of source. If some of them are missing, then place them. 
-Step4: Please check the place of all the device. If some of them are overlapping, e.g have nearby x and y value (difference smaller than 5) , then seperate them and place them near the components what they need to input to and keep the distance at least 20.
-Step5: Please generate the schema after correction. Please remain the position for those who don't needs to optimised.
+Step1: Please check VDD, GND. If the schema doesn't have at least one vdd and gnd, then place one. You should place VDD at the top and GND at the bottom. Please notice that the 'typeName' and 'name' of them should be VDD, GND. If not, please modify to VDD, GND.
+Step2: Please check the number of source. If some of them are missing, then place them. 
+Step3: Please check the place of all the device. If some of them are overlapping, e.g have nearby x and y value (difference smaller than 5) , then seperate them and place them near the components what they need to input to and keep the distance at least 20.
+Step4: Please generate the schema after correction. Please remain the position for those who don't needs to optimised.
