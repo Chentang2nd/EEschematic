@@ -5,10 +5,21 @@ M1 output input GND GND N90 W=1u L=0.09u
 R2 output VDD 1k
 R3 GND output 1k
 V4 input GND 5 
+VDD VDD GND 5
 
 schema:
 {
   "componentInstances": [
+    {
+      "typeName": "VDD",
+      "name": "VDD",
+      "origin": {
+        "x": 1,
+        "y": 22
+      },
+      "rotation": "0",
+      "flip": "none"
+    },
     {
       "typeName": "nFET",
       "name": "M1",
@@ -49,17 +60,6 @@ schema:
       "origin": {
         "x": -12,
         "y": -6
-      },
-      "rotation": "0",
-      "flip": "none"
-    },
-    {
-      "typeName": "VDD",
-      "name": "5",
-      "value": "",
-      "origin": {
-        "x": 1,
-        "y": 22
       },
       "rotation": "0",
       "flip": "none"
