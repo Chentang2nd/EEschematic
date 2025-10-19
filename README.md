@@ -1,7 +1,5 @@
 # EEschematic: Multimodal-LLM Based AI Agent for Schematic Generation of Analog Circuit
 
-![Example process for schematic generation](/Fig/animation.gif) 
-
 ## Introduction
 
 EEschematic is an AI agent designed for automatic schematic generation in analog integrated circuit design. Built upon a Multimodal Large Language Model (MLLM), EEschematic bridges the gap between SPICE-based textual netlists and human-readable circuit schematics, providing circuit designers with visual and interpretable results, integrating textual, visual, and symbolic modalities to generate schematic diagrams that preserve both functionality and readability. The agent translates SPICE netlists into editable schematic files and employs a Visual Chain-of-Thought (VCoT) strategy to iteratively refine symbol placement and wiring, enhancing circuit symmetry and clarity.
