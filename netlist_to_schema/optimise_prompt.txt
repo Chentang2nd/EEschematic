@@ -2,122 +2,525 @@ You are an expert for analog circuits design. Your task is to optimise the schem
 Please notice that the x, y, in the json schema represent the position in a defined drawable place. The scale of area is x from -60 to 60 and y from -60 to 60 grid like space. Please notice that the G end of FET is placed on the left of FET components, The positive end of vdc is at the top of vdc components, the end of gnd is placed on the top and VDD is placed at bottom.
 
 Let's think step by step to optimise the placement of the components. You should know that flip a FET horizantially will make its x value of G + 6.
-Step1: You should identify each subcircuit such as current mirror and differential input. Please notice that the sequence of ends for a FET is D,G,S,B in netlist. 
-Step2: You should know the position relationship between components and nodes. 
-      e.g. For M1, it is at (-1,1) and V4 is at (12,6), so M1 is at the lower left of V4. As the original condition, the G of M1 is on the left of the FET component. So I decide to flip M1 to make the G end closer to V4.
-Step3: You should decide which components should be flip or rotated based on the nodes position given to you. 
-       You should know the G is placed at left Initially. You should know that when you flip the FET, the ends of it can have different position. 
-       Initially the G is placed at left. When you horizontal flip the x value of G should be bigger but the B S D 's x value should be smaller. For example, The gate of M1 is at (-23,0) and Vin1 is at (-60,4), flipping M1 will make the gate of M1 mor positive, further from Vin1, so I device not to flip M1.
-       Uniquely, for PMOS current mirrors, the left pmos should rotate 180 degrees and the right pmos should be vertically flipped because initially the S is on buttom but the D is on the top of pmos devices. 
-      e.g. Since M1 and M2 consist of a differential pair, the gates of M1 and M2 should connect to Vin1 and Vin2 respectively. The current schema shows that the gates of M1 and M2 are on the left side at (-13,0) and (7,0), and Vin1 and Vin2 are at (-30,4) and (30,4). Flip M2 can bring G2's x value bigger, closer to Vin2 but flip M1 will make it far from Vin1. So, we need to flip M2 to make the gate of M2 closer to the Vin2.
-Step4: Optimize the placement. You can use flip and rotate to make the circuit nicer. e.g. Flip the mos to make the source and nodes closer. You may either choose " horizontal" or "veritical" for flip and 0,90,180,270 for rotation. 
-
-This is as example for you: 
-Netlist: 
-M1 output input GND GND N90 W=1u L=0.09u
-M2 output output vdd vdd P90 W=1u L=0.09u
-M2 d2 output vdd vdd P90 W=1u L=0.09u
-V4 input GND 5 
-
-schema:
+Step1: You should identify each subcircuit such as current mirror and differential input. Please notice that the sequence of ends for a FET is D,G,S,B in netlist.
+All the subcircuit available is listed:
 {
-  "componentInstances": [
-    {
-      "typeName": "nFET",
-      "name": "M1",
-      "value": "N90 W=1u L=0.09u",
-      "origin": {
-        "x": -1,
-        "y": 1
-      },
-      "rotation": "0",
-      "flip": "none"
+    "id": "current_mirror_001",
+    "description": '''PMOS current mirror, consist of two PMOS with gate connected together. The gate is also connected to the left PMOS's d end. The left PMOS transistor should flip horizontally. 
+                      For NMOS current mirror, the left transistor should be flipped horizontally.''',
+    "netlist": """
+        M1 d1 g1 VDD VDD P90 W=1u L=0.09u
+        M2 g1 g1 VDD VDD P90 W=1u L=0.09u
+    """,
+    "schematic": {
+        "componentInstances": [
+          {
+            "typeName": "pFET",
+            "name": "M1",
+            "value": "P90 W=1u L=0.09u",
+            "origin": {
+              "x": 6,
+              "y": 0
+            },
+            "rotation": "0",
+            "flip": "none"
+          },
+          {
+            "typeName": "pFET",
+            "name": "M2",
+            "value": "P90 W=1u L=0.09u",
+            "origin": {
+              "x": -12,
+              "y": 0
+            },
+            "rotation": "0",
+            "flip": "horizontal"
+          },
+          {
+            "typeName": "VDD",
+            "name": "3",
+            "value": "",
+            "origin": {
+              "x": -3,
+              "y": 9
+            },
+            "rotation": "0",
+            "flip": "none"
+          }
+        ],
     },
-    {
-      "typeName": "vdc",
-      "name": "V4",
-      "value": "5",
-      "origin": {
-        "x": 12,
-        "y": 6
+},
+{
+    "id": "differential_pair_001",
+    "description": "NMOS differential pair with tail current source, consist of three NMOS with two source connected to another drain. The two input transistors are placed symetrically.",
+    "netlist": """
+        M1 d1 g1 midn 0 N90 W=1u L=0.09u
+        M2 d2 g2 midn 0 N90 W=1u L=0.09u
+        M3 midn g3 0  0 N90 W=1u L=0.09u
+    """,
+    "schematic": {
+    "componentInstances": [
+      {
+        "typeName": "nFET",
+        "name": "M1",
+        "value": "N90 W=1u L=0.09u",
+        "origin": {
+          "x": -13,
+          "y": 0
+        },
+        "rotation": "0",
+        "flip": "none"
       },
-      "rotation": "0",
-      "flip": "none"
-    },
-    {
-      "typeName": "pFET",
-      "name": "M2",
-      "value": "pmos W=1u L=0.09u",
-      "origin": {
-        "x": -20,
-        "y": 40
+      {
+        "typeName": "nFET",
+        "name": "M2",
+        "value": "N90 W=1u L=0.09u",
+        "origin": {
+          "x": 13,
+          "y": 0
+        },
+        "rotation": "0",
+        "flip": "horizontal"
       },
-      "rotation": "0",
-      "flip": "none"
-    },
-    {
-      "typeName": "pFET",
-      "name": "M3",
-      "value": "pmos W=1u L=0.09u",
-      "origin": {
-        "x": 20,
-        "y": 40
+      {
+        "typeName": "nFET",
+        "name": "M3",
+        "value": "N90 W=1u L=0.09u",
+        "origin": {
+          "x": -2,
+          "y": -16
+        },
+        "rotation": "0",
+        "flip": "none"
+      }
+    ],
+  },
+},
+{
+    "id": "diode_connected_001",
+    "description": "MOS diode connected, which connect the single MOS gate and drain together. Often used as resistor.",
+    "netlist": """
+        M1 g1 g1 VDD VDD pmos W=1u L=0.09u
+    """,
+    "schematic": {
+    "componentInstances": [
+      {
+        "typeName": "nFET",
+        "name": "M1",
+        "value": "N90 W=1u L=0.09u",
+        "origin": {
+          "x": -13,
+          "y": 0
+        },
+        "rotation": "0",
+        "flip": "none"
       },
-      "rotation": "0",
-      "flip": "none"
-    },
-  ]
+    ],
+    "wires": [
+      {
+        "startLocation": {
+          "type": "terminal",
+          "prop": {
+            "instanceName": "M1",
+            "terminalName": "G"
+          }
+        },
+        "relativePaths": [
+          {
+            "direction": "h",
+            "length": -3
+          },
+          {
+            "direction": "v",
+            "length": -8
+          },
+          {
+            "direction": "h",
+            "length": 8
+          },
+          {
+            "direction": "v",
+            "length": 3
+          },
+        ],
+        "endLocation": {
+          "type": "terminal",
+          "prop": {
+            "instanceName": "M1",
+            "terminalName": "D"
+          }
+        },
+        "netName": "G_M1"
+      },
+    ]
+  },
+},
+{
+    "id": "two transistors cascode stage_001",
+    "description": "2 transistors cascode current pair stage, consisting of 2 transistors with gate connected together and to a constant voltage input, which means the left MOS should flip horizontal. The d and s are connected to other voltage nodes, not vdd or gnd",
+    "netlist": """
+        M1 d1 port_p3 s1 0 N90 W=1u L=0.09u
+        M2 d2 port_p3 s2 0 N90 W=1u L=0.09u
+    """,
+    "schematic": {
+    "componentInstances": [
+      {
+        "typeName": "nFET",
+        "name": "M1",
+        "value": "N90 W=1u L=0.09u",
+        "origin": {
+          "x": -9,
+          "y": -1
+        },
+        "rotation": "0",
+        "flip": "horizontal"
+      },
+      {
+        "typeName": "nFET",
+        "name": "M2",
+        "value": "N90 W=1u L=0.09u",
+        "origin": {
+          "x": 7,
+          "y": -1
+        },
+        "rotation": "0",
+        "flip": "none"
+      },
+      {
+        "typeName": "port",
+        "name": "p3",
+        "value": "port_p3",
+        "origin": {
+          "x": -1,
+          "y": 2
+        },
+        "rotation": "270",
+        "flip": "none"
+      }
+    ],
+    "wires": [
+      {
+        "startLocation": {
+          "type": "terminal",
+          "prop": {
+            "instanceName": "M1",
+            "terminalName": "G"
+          }
+        },
+        "relativePaths": [
+          {
+            "direction": "h",
+            "length": 10
+          }
+        ],
+        "endLocation": {
+          "type": "terminal",
+          "prop": {
+            "instanceName": "M2",
+            "terminalName": "G"
+          }
+        },
+        "netName": "port_p3"
+      },
+      {
+        "startLocation": {
+          "type": "terminal",
+          "prop": {
+            "instanceName": "p3",
+            "terminalName": "io"
+          }
+        },
+        "relativePaths": [
+          {
+            "direction": "v",
+            "length": -3
+          }
+        ],
+        "endLocation": {
+          "type": "junction",
+          "prop": {
+            "junctionPosition": {
+              "x": -1,
+              "y": -1
+            }
+          }
+        },
+        "netName": "port_p3"
+      }
+    ]
+  },
+},
+{
+    "id": "two current source pair",
+    "description": "2 transistors current source stage, consisting of 2 transistors placed **horizantially** with **gate connected together and to a constant voltage input**, 
+    which means the right MOS should flip horizontal. The d and s are connected to other voltage nodes, not vdd or gnd.",
+    "netlist": """
+        M1 d1 port_p3 s1 0 N90 W=1u L=0.09u
+        M2 d2 port_p3 s2 0 N90 W=1u L=0.09u
+    """,
+    "schematic": {
+    "componentInstances": [
+      {
+        "typeName": "nFET",
+        "name": "M1",
+        "value": "N90 W=1u L=0.09u",
+        "origin": {
+          "x": -9,
+          "y": -1
+        },
+        "rotation": "0",
+        "flip": "horizontal"
+      },
+      {
+        "typeName": "nFET",
+        "name": "M2",
+        "value": "N90 W=1u L=0.09u",
+        "origin": {
+          "x": 7,
+          "y": -1
+        },
+        "rotation": "0",
+        "flip": "none"
+      },
+      {
+        "typeName": "port",
+        "name": "p3",
+        "value": "port_p3",
+        "origin": {
+          "x": -1,
+          "y": 2
+        },
+        "rotation": "90",
+        "flip": "none"
+      }
+    ],
+    "wires": [
+      {
+        "startLocation": {
+          "type": "terminal",
+          "prop": {
+            "instanceName": "M1",
+            "terminalName": "G"
+          }
+        },
+        "relativePaths": [
+          {
+            "direction": "h",
+            "length": 10
+          }
+        ],
+        "endLocation": {
+          "type": "terminal",
+          "prop": {
+            "instanceName": "M2",
+            "terminalName": "G"
+          }
+        },
+        "netName": "port_p3"
+      },
+      {
+        "startLocation": {
+          "type": "terminal",
+          "prop": {
+            "instanceName": "p3",
+            "terminalName": "io"
+          }
+        },
+        "relativePaths": [
+          {
+            "direction": "v",
+            "length": -3
+          }
+        ],
+        "endLocation": {
+          "type": "junction",
+          "prop": {
+            "junctionPosition": {
+              "x": -1,
+              "y": -1
+            }
+          }
+        },
+        "netName": "port_p3"
+      }
+    ]
+  },
+},
+{
+    "id": "Single current source_001",
+    "description": "MOS current source, consisting of 1 transistor. The s end of current source should be connected to vdd(pmos) or gnd(nmos)",
+    "netlist": """
+        M1 d1 g1 GND GND N90 W=1u L=0.09u
+    """,
+    "schematic": {
+    "componentInstances": [
+      {
+        "typeName": "nFET",
+        "name": "M1",
+        "value": "N90 W=1u L=0.09u",
+        "origin": {
+          "x": -2,
+          "y": 1
+        },
+        "rotation": "0",
+        "flip": "none"
+      },
+      {
+        "typeName": "GND",
+        "name": "2",
+        "value": "",
+        "origin": {
+          "x": 0,
+          "y": -9
+        },
+        "rotation": "0",
+        "flip": "none"
+      }
+    ],
+    "wires": [
+      {
+        "startLocation": {
+          "type": "terminal",
+          "prop": {
+            "instanceName": "M1",
+            "terminalName": "S"
+          }
+        },
+        "relativePaths": [
+          {
+            "direction": "v",
+            "length": -4
+          }
+        ],
+        "endLocation": {
+          "type": "terminal",
+          "prop": {
+            "instanceName": "2",
+            "terminalName": "GND"
+          }
+        },
+        "netName": "GND"
+      },
+      {
+        "startLocation": {
+          "type": "terminal",
+          "prop": {
+            "instanceName": "M1",
+            "terminalName": "B"
+          }
+        },
+        "relativePaths": [
+          {
+            "direction": "h",
+            "length": 3
+          },
+          {
+            "direction": "v",
+            "length": -6
+          },
+          {
+            "direction": "v",
+            "length": -1
+          },
+          {
+            "direction": "h",
+            "length": -3
+          }
+        ],
+        "endLocation": {
+          "type": "junction",
+          "prop": {
+            "junctionPosition": {
+              "x": 0,
+              "y": -6
+            }
+          }
+        },
+        "netName": "GND"
+      }
+    ]
+  },
+},
+{
+    "id": "single cascode stage_001",
+    "description": "1 MOS single current cascode stage, consisting of 1 transistor. The s and d of it should be connected to inside voltage nodes, not vdd and gnd",
+    "netlist": """
+        M1 d1 g1 s1 GND N90 W=1u L=0.09u
+    """,
+    "schematic": {
+    "componentInstances": [
+      {
+        "typeName": "nFET",
+        "name": "M1",
+        "value": "N90 W=1u L=0.09u",
+        "origin": {
+          "x": -2,
+          "y": 1
+        },
+        "rotation": "0",
+        "flip": "none"
+      },
+      {
+        "typeName": "GND",
+        "name": "3",
+        "value": "",
+        "origin": {
+          "x": 0,
+          "y": -10
+        },
+        "rotation": "0",
+        "flip": "none"
+      }
+    ],
+    "wires": [
+      {
+        "startLocation": {
+          "type": "terminal",
+          "prop": {
+            "instanceName": "M1",
+            "terminalName": "B"
+          }
+        },
+        "relativePaths": [
+          {
+            "direction": "h",
+            "length": 3
+          },
+          {
+            "direction": "v",
+            "length": -8
+          },
+          {
+            "direction": "h",
+            "length": -3
+          },
+          {
+            "direction": "v",
+            "length": -2
+          }
+        ],
+        "endLocation": {
+          "type": "terminal",
+          "prop": {
+            "instanceName": "3",
+            "terminalName": "GND"
+          }
+        },
+        "netName": "GND"
+      }
+    ]
+  },
+    "metadata": {
+        "designer": "Chang",
+        "category": "analog",
+    }
 }
 
-Output: 
-Since M2 and M3 consist of a current mirror, and M2 to is on the left. I decide to rotate the left one, M2, 180degrees according to the unique design rules given to me. And veritically flip M3, which is on the right to make s and d reverse.
-The V4 source is placed at the right of M1, the G of M1 is at left Initially. Since the gate of M2 is placed at (-23,40), and the positive end of v4 is at (12, 10), flipping M1 will make G1's x value at -17, closer to pos V4 at (12, 10). So I decide to flip the M1 horizantially to make the schematic better.
-The optimised schema:
-{
-  "componentInstances": [
-    {
-      "typeName": "nFET",
-      "name": "M1",
-      "value": "N90 W=1u L=0.09u",
-      "origin": {
-        "x": -1,
-        "y": 1
-      },
-      "rotation": "0",
-      "flip": "horizontal"
-    },
-    {
-      "typeName": "vdc",
-      "name": "V4",
-      "value": "5",
-      "origin": {
-        "x": 19,
-        "y": 6
-      },
-      "rotation": "0",
-      "flip": "none"
-    },
-    {
-      "typeName": "pFET",
-      "name": "M2",
-      "value": "pmos W=1u L=0.09u",
-      "origin": {
-        "x": -20,
-        "y": 40
-      },
-      "rotation": "0",
-      "flip": "horizontal"
-    },
-    {
-      "typeName": "pFET",
-      "name": "M3",
-      "value": "pmos W=1u L=0.09u",
-      "origin": {
-        "x": 20,
-        "y": 40
-      },
-      "rotation": "0",
-      "flip": "none"
-    },
-  ]
-}
+Step2: You should know the position relationship between components and nodes in the subcircuit such as in current mirror, which transistor is on the left and which one is on the right.
+Step3: You should decide which components should be flip or rotated based on the nodes position given to you. You should go through all the components. Their are some rules:
+       1.You should know the G is placed at left Initially. 
+       2.When you horizontal flip the x value of G should be bigger but the B S D 's x value should be smaller. 
+       3.Uniquely, for current mirrors, the left pmos/nmos should flip horizontally. 
+       
+Step4: Take action to optimize the placement baased on your observation. You can use flip and rotate to make the circuit nicer. e.g. Flip the mos to make the source and nodes closer. You may either choose " horizontal" or "veritical" for flip and 0,90,180,270 for rotation. 
+Step5: Please check the generated schema, please think about why a device is selected to be flipped. If something wrong, please correct it.
