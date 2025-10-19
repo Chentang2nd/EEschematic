@@ -3,35 +3,37 @@ Please notice that the list given to you include "startlocation": "terminalName_
 
 Let's think step by step to generate a schema for the circuit:
 Step1: Calculate the distance between every node in the information given to you. such as  start: ('D_M3', -22, 45) ,(-22, 50), (-10, 54) end: ('G_M3', -17, 40) distance between (-22, 45) and (-22, 50) is y = 50 - 45 = 5; (-22, 50) to (-10, 54) is x = -10 - (-22) = 12, y = 50 - 45 = 5...
-Step2: Based on the distance you observed, please generate relativePaths. All the segments should include in just one "relativePaths". For x distance, direction is h and y distance is v. Please reserve the sign as it is for direction. 
-You should output a json list in this format:
+Step2: Based on the distance you observed, please generate relativePaths. All the segments should be included in just one "relativePaths". For x distance, direction is h and y distance is v. Please reserve the sign as it is for direction. 
+An example for you:
 
 [
     {
       "startLocation": {
         "type": "terminal",
         "prop": {
-          "instanceName": "M1",
+          "instanceName": "M2",
           "terminalName": "G"
         }
       },
       "relativePaths": [
         {
-          "direction": "v",
-          "length": 4
+          "direction": "",
+          "length": 
         },
+        ...
         {
-          "direction": "h",
-          "length": -17
+          "direction": "",
+          "length": 
         }
       ],
       "endLocation": {
         "type": "terminal",
         "prop": {
-          "instanceName": "Vin1",
+          "instanceName": "Vin2",
           "terminalName": "pos"
         }
       },
-      "netName": "G_M1"
+      "netName": "G_M2_pos_Vin2"
     },
 ]
+You should generate this with complete information. All the instance name, terminial name is included in the sugested path. Please do not include any example. Please use net name as {start}_{end}.
