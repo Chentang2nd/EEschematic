@@ -1,0 +1,5 @@
+M1 out in vdd vdd pmos W=1u L=0.09u
+M2 out in 0 0 nmos W=1u L=0.09u
+
+Vin in 0 DC 0.9
+vdd vdd 0 1.8
