@@ -1,14 +1,186 @@
 You are an expert for analog circuits design. Give you the overlap information, nodes position, device area and circuit schema, we need to suggest a new path to correct the wires to avoid overlap.
+Please look at the image given to you, these are the things you can not do. If you can see the figure, please tell me why this should be avoid one by one.
 Let's think step by step to do this task:
-Step1: Find the start and end location coordinations from the positions given to you.
+Step1: Find the start and end location coordinations from the positions given to you. Find the extanded x and y from X_ex and Y_ex for the start and end location.
 
-Step2: We should identify the further direction from start terminal to end terminal. Firstly find the start and end location from the node location given to you. Then calculate the x, y distance. For example, start G_M5:(-1, -20), end pos_Vbias:(-60, -16). x distance is |-60 - (-1)| = 59, y distance is |-16 - (-20)| = 4. So I decide to move horizontally first.
+Step2: Please find the boundary of the overlapped device. We cannot let the wires goes into the boundry.
 
-Step3: Start from the chosen direction. Move from the start until you find a boundary, and suggest the point which is 5 grids before the boundary. Then change the direction. For example, start G_M5:(-1, -20), end pos_Vbias:(-60, -16). I have chosen move horizontally. If I move horizontally to (-60, -20), it will across device Vbias boundary {'device': 'Vbias', 'min_x': -62, 'max_x': -58, 'min_y': -24, 'max_y': -16} because the end point (-60, -20) is inside the boundary. So I decide move vertically before the boundary. Let's suggest the point 5 grids before the boundary (-55, -20) and change the direction.
+Step3: Please identify the position relationship of the start and end location. If end location is at the lower left of start location. Then please go down and left after the ex position is reached...
+Please notice that go down means decrease on y, up is increase y, left is decrease x, right is increase x.
 
-Step4: From the suggested point, change the direction. If any boundary detected, choose the point and change direction.
+Step4: We should identify the direction from start terminal to end terminal and go through the extanded location. We know that when x distance is negative then to left, and positve then to right. y distance is negative then move downwards and positive move upwards. 
+Firstly find the start and end location and their extanded location from the node location given to you. Please notice that the wire should not on the boundary as well. Please notice that the path should go through all the extanded points. Then calculate the x, y distance. 
 
-Step5: Please output the new segment in a dictionary such as:
+Step5: From the suggested point, change the direction. If any boundary detected, you should take all the device boundries into considerations, choose the point and change direction. If x, or y value get the same as another ex, ey value, then change direction to the extanded position.
+Please avoid:
+1. 
+[
+    ...
+    {
+      "start": [-15, 10],
+      "end": [-30, 10]
+    },
+    {
+      "start": [-30, 10],
+      "end": [-30, -3]
+    },
+    {
+      "endlocation": "D_M3",
+      "start": [-30, -3],
+      "end": [-28, -3]
+    }
+] this go left, down, and then right, please directly make:
+    [
+    ...
+    {
+      "start": [-15, 10],
+      "end": [-28, 10]
+    },
+    {
+      "endlocation": "D_M3",
+      "start": [-28, 10],
+      "end": [-28, -3]
+    }]
+
+
+2. [...,
+    {
+      "startlocation": "G_M7",
+      "start": [-23, 40],
+      "end": [-21, 40]
+    },
+    {
+      "start": [-21, 40],
+      "end": [-21, 33]
+    },
+    {
+      "endlocation": "D_M7",
+      "start": [-21, 33],
+      "end": [-28, 33]
+    }
+] this didn't go through all extanded position, please make:
+[...,
+    {
+      "startlocation": "G_M7",
+      "start": [-23, 40],
+      "end": [-21, 40]
+    },
+    {
+      "start": [-21, 40],
+      "end": [-21, 31]
+    },
+    {
+      "start": [-21, 31],
+      "end": [-28, 31]
+    },
+    {
+      "endlocation": "D_M7",
+      "start": [-28, 31],
+      "end": [-28, 33]
+    }]
+
+3. [...,
+    {
+      "startlocation": "G_M7",
+      "start": [-23, 40],
+      "end": [-21, 40]
+    },
+    {
+      "start": [-21, 40], 
+      "end": [-21, 50]
+    },
+    {
+      "start": [-21, 50], 
+      "end": [-30, 50]
+    },
+    {
+      "start": [-30, 50], 
+      "end": [-30, 30]
+    },
+    {
+      "start": [-30, 30], 
+      "end": [-28, 30]
+    },
+    {
+      "start": [-28, 30], 
+      "end": [-28, 33]
+    },
+    {
+      "endlocation": "D_M7",
+      "start": [-21, 33],
+      "end": [-28, 33]
+    }
+] this go around the device. Yous should do: "D_M7" is at lower left of G_M7, then first go extanded point, then go down to another extended point y value, then go left to the extanded point, finally go up:
+Extanded points([-21, 40], [-28, 30])
+[...,
+    {
+      "startlocation": "G_M7",
+      "start": [-23, 40],
+      "end": [-21, 40]
+    },
+    {
+      "start": [-21, 40], 
+      "end": [-21, 30]
+    },
+    {
+      "start": [-21, 30], 
+      "end": [-28, 30]
+    },
+    {
+      "endlocation": "D_M7",
+      "start": [-28, 30], 
+      "end": [-28, 33]
+    }
+]
+
+4. [...,
+    {
+      "startlocation": "G_M7",
+      "start": [-23, 40],
+      "end": [-21, 40]
+    },
+    {
+      "start": [-21, 40],
+      "end": [-21, 33]
+    },
+    {
+      "start": [-21, 33],
+      "end": [-30, 33] # go too much left
+    },
+    {
+      "start": [-30, 33], 
+      "end": [-30, 30]
+    },
+    {
+      "endlocation": "D_M7",
+      "start": [-30, 30],
+      "end": [-28, 30]
+    }
+] this go repeat paths, Extanded points([-21, 40], [-28, 30]) please make:
+[...,
+    {
+      "startlocation": "G_M7",
+      "start": [-23, 40],
+      "end": [-21, 40] # to extanded point
+    },
+    {
+      "start": [-21, 40],
+      "end": [-21, 30] # make y value the same as extended points
+    },
+    {
+      "start": [-21, 30],
+      "end": [-28, 30] # go directily to extanded point.
+    },
+    {
+      "endlocation": "D_M7",
+      "start": [-28, 30],
+      "end": [-28, 33]
+    }
+]
+
+
+
+Step6: Please output **only one** new segment in a **json dictionary** :
 
 [
     {
@@ -27,4 +199,5 @@ Step5: Please output the new segment in a dictionary such as:
       "end": [-8, -9]
     }
   ]
+ 
  
