@@ -1,5 +1,31 @@
 # EEschematic: Multimodal-LLM Based AI Agent for Schematic Generation of Analog Circuit
 
-Circuit schematics play a crucial role in analog integrated circuit design, serving as the primary medium for human understanding and verification of circuit functionality. While recent large language model (LLM)-based approaches have shown promise in circuit topology generation and device sizing, most rely solely on textual representations such as SPICE netlists, which lack visual interpretability for circuit designers. 
+![Example process for schematic generation](/Figures/animation.gif) 
 
-To address this limitation, we propose EEschematic, an AI agent for automatic analog schematic generation based on a Multimodal Large Language Model (MLLM). EEschematic integrates textual, visual, and symbolic modalities to translate SPICE netlists into schematic diagrams represented in a human-editable format. The framework uses six analog substructure examples for few-shot placement and a Visual Chain-of-Thought (VCoT) strategy to iteratively refine placement and wiring, enhancing schematic clarity and symmetry. Experimental results on representative analog circuits, including a CMOS inverter, a five-transistor operational transconductance amplifier (5T-OTA), and a telescopic cascode amplifier, demonstrate that EEschematic produces schematics with high visual quality and structural correctness. 
+## Introduction
+
+EEschematic is an AI agent designed for automatic schematic generation in analog integrated circuit design. Built upon a Multimodal Large Language Model (MLLM), EEschematic bridges the gap between SPICE-based textual netlists and human-readable circuit schematics, providing circuit designers with visual and interpretable results, integrating textual, visual, and symbolic modalities to generate schematic diagrams that preserve both functionality and readability. The agent translates SPICE netlists into editable schematic files and employs a Visual Chain-of-Thought (VCoT) strategy to iteratively refine symbol placement and wiring, enhancing circuit symmetry and clarity.
+
+## Key Features
+
+- **Multimodal Schematic Generation**  
+  Translates SPICE netlists into schematic diagrams by integrating textual, visual, and symbolic reasoning through a multimodal LLM.
+
+- **Visual Chain-of-Thought (VCoT)**  
+  Employs iterative visual reasoning to refine component placement and wiring, ensuring schematic symmetry and visual clarity.
+
+- **Few-Shot Substructure Learning**  
+  Utilizes six analog subcircuit examples as few-shot references, enabling generalization to diverse analog topologies.
+
+- **Editable Schematic Output**  
+  Produces schematic diagrams in a **human-editable JSON-like format**, allowing manual refinement or further automated editing.
+
+- **Circuit Coverage**  
+  Validated on canonical analog circuits — including **CMOS inverter**, **5T-OTA**, and **telescopic cascode amplifier** — showing accurate topology reconstruction and readable layout.
+
+- **Bridging Text and Visual Understanding**  
+  Provides circuit designers with an interpretable bridge between symbolic SPICE descriptions and schematic-level visualization.
+
+## Getting Started
+
+### Basic Usage 
