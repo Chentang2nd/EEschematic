@@ -1,4 +1,5 @@
 # EEschematic: Multimodal-LLM Based AI Agent for Schematic Generation of Analog Circuit
+![Example process for schematic generation](/Fig/animation1.gif)
 
 ## Introduction
 
