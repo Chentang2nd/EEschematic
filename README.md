@@ -1,4 +1,5 @@
 # EEschematic: Multimodal-LLM Based AI Agent for Schematic Generation of Analog Circuit
+![Example process for schematic generation](/Fig/animation copy.gif)
 
 ## Introduction
 
@@ -18,12 +19,9 @@ EEschematic is an AI agent designed for automatic schematic generation in analog
 - **Editable Schematic Output**  
   Produces schematic diagrams in a **human-editable JSON-like format**, allowing manual refinement or further automated editing.
 
-- **Circuit Coverage**  
-  Validated on canonical analog circuits — including **CMOS inverter**, **5T-OTA**, and **telescopic cascode amplifier** — showing accurate topology reconstruction and readable layout.
-
 - **Bridging Text and Visual Understanding**  
   Provides circuit designers with an interpretable bridge between symbolic SPICE descriptions and schematic-level visualization.
 
-## Getting Started
+## Acknowledgment
 
-### Basic Usage 
+Chang Liu is by Peter Denyer's PhD Scholarship at The University of Edinburgh.
