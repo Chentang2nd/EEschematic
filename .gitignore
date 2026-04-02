@@ -1,25 +1,43 @@
-# Ignore all folders named 'output'
+# Output directories
 output/
-
-# Ignore all folders named 'test'
+output_netlist/
 test/
 
-# Ignore all folders named 'output'
-output_netlist/
-
-# Ignore Python cache files
+# Python cache
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
 
-# Ignore log files
+# Virtual environments
+venv/
+.venv/
+
+# Log files
 *.log
 
-# Ignore IDE-specific files
+# IDE
 .vscode/
 .idea/
+*.swp
+*.swo
 
-# Ignore environment files
+# Environment variables (contains API keys)
 .env
-venv
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Generated output images and test files
+*.png
+*.svg
+*.pdf
+demo_*
+test_ota.json
+
+# Schemdraw cache
+.schemdraw/
